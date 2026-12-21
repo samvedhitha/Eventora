@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Organize With Us | EVENTORA</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">EVENTORA<span>.</span></a>
+
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="events.html">Explore Events</a>
+        <a href="register.html">Register</a>
+        <a class="active" href="organize.html">Organize With Us</a>
+      </nav>
+    </header>
+
+    <main class="page-wrap narrow">
+      <section class="page-intro">
+        <p class="eyebrow">YOUR VISION. OUR ORGANIZATION.</p>
+
+        <h1>Let's create something <span>amazing.</span></h1>
+
+        <p>Every great event begins with an idea. Tell us about yours.</p>
+      </section>
+
+      <form id="organizerForm" class="form-card" novalidate>
+        <h2>Event Proposal</h2>
+
+        <p class="form-note">
+          Share a few details about the event you want to organize.
+        </p>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="organizerName">Organizer Name *</label>
+            <input
+              id="organizerName"
+              type="text"
+              placeholder="Your name"
+              required />
+            <small class="error" id="organizerNameError"></small>
+          </div>
+
+          <div class="field">
+            <label for="organizerEmail">Email Address *</label>
+            <input
+              id="organizerEmail"
+              type="email"
+              placeholder="name@example.com"
+              required />
+            <small class="error" id="organizerEmailError"></small>
+          </div>
+
+          <div class="field">
+            <label for="organizerPhone">Contact Number *</label>
+            <input
+              id="organizerPhone"
+              type="tel"
+              placeholder="10-digit mobile number"
+              required />
+            <small class="error" id="organizerPhoneError"></small>
+          </div>
+
+          <div class="field">
+            <label for="eventName">Event Name *</label>
+            <input
+              id="eventName"
+              type="text"
+              placeholder="Name your event"
+              required />
+            <small class="error" id="eventNameError"></small>
+          </div>
+
+          <div class="field">
+            <label for="eventCategory">Event Category *</label>
+            <select id="eventCategory" required>
+              <option value="">Select category</option>
+              <option>Music</option>
+              <option>Technology</option>
+              <option>Culture</option>
+              <option>College</option>
+              <option>Other</option>
+            </select>
+            <small class="error" id="eventCategoryError"></small>
+          </div>
+
+          <div class="field">
+            <label for="audience">Expected Audience *</label>
+            <input
+              id="audience"
+              type="number"
+              min="1"
+              placeholder="Example: 200"
+              required />
+            <small class="error" id="audienceError"></small>
+          </div>
+
+          <div class="field">
+            <label for="proposedDate">Proposed Event Date *</label>
+            <input id="proposedDate" type="date" required />
+            <small class="error" id="proposedDateError"></small>
+          </div>
+
+          <div class="field field-full">
+            <label for="eventDescription"> Describe Your Event * </label>
+
+            <textarea
+              id="eventDescription"
+              rows="5"
+              placeholder="What is your event about?"
+              required>
+            </textarea>
+
+            <small class="error" id="eventDescriptionError"></small>
+          </div>
+        </div>
+
+        <button class="btn btn-primary form-submit" type="submit">
+          Submit Proposal
+        </button>
+
+        <p class="privacy-note">
+          Demo project: Proposals are stored only in this browser. No server
+          submission takes place.
+        </p>
+      </form>
+
+      <!-- Display saved proposals -->
+      <section class="saved-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SAVED LOCALLY</p>
+            <h2>Your Submitted Proposals</h2>
+          </div>
+        </div>
+
+        <div id="proposalList" class="saved-list"></div>
+
+        <p id="noProposals" class="empty-state">No proposals submitted yet.</p>
+      </section>
+    </main>
+
+    <!-- Proposal confirmation modal -->
+    <div
+      id="proposalModal"
+      class="modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="proposalModalTitle">
+      <div class="modal-box">
+        <button
+          type="button"
+          class="modal-close"
+          id="closeProposalModal"
+          aria-label="Close">
+          ×
+        </button>
+
+        <div class="success-icon">✓</div>
+
+        <p class="eyebrow">PROPOSAL SAVED</p>
+
+        <h2 id="proposalModalTitle">Thank you for your idea!</h2>
+
+        <p>Your proposal has been saved in this browser.</p>
+
+        <button type="button" class="btn btn-primary" id="doneProposalModal">
+          Done
+        </button>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <strong>EVENTORA.</strong>
+      <span>Every Event. A New Experience!</span>
+      <small>© 2026 EVENTORA</small>
+    </footer>
+  </body>
+</html>

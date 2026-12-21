@@ -1,57 +1,163 @@
-<html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register | EVENTORA</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
   <body>
-    <center>
-      <h1>EVENTORA</h1>
-      <h3>Be Part of the Celebration!</h3>
+    <header class="site-header">
+      <a class="brand" href="index.html">EVENTORA<span>.</span></a>
 
-      <hr />
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="events.html">Explore Events</a>
+        <a class="active" href="register.html">Register</a>
+        <a href="organize.html">Organize With Us</a>
+      </nav>
+    </header>
 
-      <a href="index.html">Home</a> | <a href="event.html">Explore Events</a> |
-      <a href="register.html">Register</a> |
-      <a href="organize.html">Organize With Us</a>
+    <main class="page-wrap narrow">
+      <section class="page-intro">
+        <p class="eyebrow">SAVE YOUR SPOT</p>
+        <h1>Be part of the <span>celebration.</span></h1>
+        <p>Enter your details below to register for an EVENTORA experience.</p>
+      </section>
 
-      <hr />
+      <form id="registrationForm" class="form-card" novalidate>
+        <h2>Participant Details</h2>
+        <p class="form-note">Fields marked * are required.</p>
 
-      <h1>EVENT REGISTRATION</h1>
+        <div class="form-grid">
+          <div class="field">
+            <label for="fullName">Full Name *</label>
+            <input
+              id="fullName"
+              type="text"
+              placeholder="Enter your full name"
+              required />
+            <small class="error" id="nameError"></small>
+          </div>
 
-      <p>
-        Don't just hear about the fun.
-        <b>Be a part of it!</b>
-      </p>
-    </center>
+          <div class="field">
+            <label for="email">Email Address *</label>
+            <input
+              id="email"
+              type="email"
+              placeholder="name@example.com"
+              required />
+            <small class="error" id="emailError"></small>
+          </div>
 
-    <div align="center">
-      <h2>Participant Details</h2>
+          <div class="field">
+            <label for="phone">Phone Number *</label>
+            <input
+              id="phone"
+              type="tel"
+              placeholder="10-digit mobile number"
+              required />
+            <small class="error" id="phoneError"></small>
+          </div>
 
-      <p><b>Full Name:</b></p>
-      <p>________________________________</p>
+          <div class="field">
+            <label for="eventSelect">Select Your Event *</label>
+            <select id="eventSelect" required>
+              <option value="">Choose an event</option>
+              <option>Music Festivals</option>
+              <option>Technical Events</option>
+              <option>Cultural Festivals</option>
+              <option>College Fests</option>
+            </select>
+            <small class="error" id="eventError"></small>
+          </div>
 
-      <p><b>Email Address:</b></p>
-      <p>________________________________</p>
+          <div class="field">
+            <label for="participants"> Number of Participants * </label>
+            <input
+              id="participants"
+              type="number"
+              min="1"
+              max="10"
+              value="1"
+              required />
+            <small class="error" id="participantsError"></small>
+          </div>
 
-      <p><b>Phone Number:</b></p>
-      <p>________________________________</p>
+          <div class="field field-full">
+            <label for="requirements"> Additional Requirements </label>
+            <textarea
+              id="requirements"
+              rows="4"
+              placeholder="Enter any additional requirements...">
+            </textarea>
+          </div>
+        </div>
 
-      <p><b>Select Your Event:</b></p>
-      <p>________________________________</p>
+        <button class="btn btn-primary form-submit" type="submit">
+          Complete Registration
+        </button>
 
-      <p><b>Number of Participants:</b></p>
-      <p>________________________________</p>
+        <p class="privacy-note">
+          Demo project: Registration details are saved only in this browser
+          using Local Storage.
+        </p>
+      </form>
 
-      <p><b>Any Additional Requirements?</b></p>
-      <p>________________________________</p>
+      <!-- Previously saved registrations -->
+      <section class="saved-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR ACTIVITY</p>
+            <h2>My Registrations</h2>
+          </div>
+        </div>
 
-      <p>________________________________</p>
+        <div id="registrationList" class="saved-list"></div>
 
-      <h3>Thank You for Choosing EVENTORA!</h3>
+        <p id="noRegistrations" class="empty-state">
+          You haven't registered for an event yet.
+        </p>
+      </section>
+    </main>
 
-      <a href="events.html">Explore More Events</a>
+    <!-- Registration success modal -->
+    <div
+      id="successModal"
+      class="modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle">
+      <div class="modal-box">
+        <button
+          type="button"
+          class="modal-close"
+          id="closeModal"
+          aria-label="Close">
+          ×
+        </button>
+
+        <div class="success-icon">✓</div>
+
+        <p class="eyebrow">REGISTRATION SAVED</p>
+
+        <h2 id="modalTitle">You're on the list!</h2>
+
+        <p id="modalMessage">
+          Your registration has been saved in this browser.
+        </p>
+
+        <button type="button" class="btn btn-primary" id="doneModal">
+          Done
+        </button>
+      </div>
     </div>
 
-    <hr />
-
-    <center>
-      <p>Copyright © 2026 EVENTORA</p>
-    </center>
+    <footer class="footer">
+      <strong>EVENTORA.</strong>
+      <span>Every Event. A New Experience!</span>
+      <small>© 2026 EVENTORA</small>
+    </footer>
   </body>
 </html>

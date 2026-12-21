@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explore Events | EVENTORA</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">EVENTORA<span>.</span></a>
+
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a class="active" href="events.html">Explore Events</a>
+        <a href="register.html">Register</a>
+        <a href="organize.html">Organize With Us</a>
+      </nav>
+    </header>
+
+    <main class="page-wrap">
+      <section class="page-intro">
+        <p class="eyebrow">MAKE YOUR CALENDAR EXCITING</p>
+        <h1>Discover our <span>events.</span></h1>
+        <p>
+          Something exciting is always happening at EVENTORA. Find an experience
+          you love.
+        </p>
+      </section>
+
+      <!-- Search and Filter -->
+      <section class="toolbar">
+        <label class="search-box">
+          <span>⌕</span>
+          <input
+            id="eventSearch"
+            type="search"
+            placeholder="Search events..."
+            aria-label="Search events" />
+        </label>
+
+        <label class="select-wrap">
+          <select id="categoryFilter">
+            <option value="all">All categories</option>
+            <option value="Music">Music</option>
+            <option value="Technology">Technology</option>
+            <option value="Culture">Culture</option>
+            <option value="College">College</option>
+          </select>
+        </label>
+      </section>
+
+      <!-- JavaScript creates event cards here -->
+      <section id="eventList" class="event-grid"></section>
+
+      <p id="noEvents" class="empty-state hidden">
+        No events match your search. Try another keyword or category.
+      </p>
+
+      <section class="cta section">
+        <div>
+          <p class="eyebrow">YOUR IDEA MATTERS</p>
+          <h2>Want to host an event?</h2>
+          <p>Send us your proposal and help create the next big experience.</p>
+        </div>
+
+        <a class="btn btn-light" href="organize.html"> Submit an Idea </a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <strong>EVENTORA.</strong>
+      <span>Every Event. A New Experience!</span>
+      <small>© 2026 EVENTORA</small>
+    </footer>
+  </body>
+</html>
